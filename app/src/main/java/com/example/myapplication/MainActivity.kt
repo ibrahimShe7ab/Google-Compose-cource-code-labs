@@ -78,11 +78,11 @@ fun GreetingImage(massage: String, from: String, modifier: Modifier = Modifier) 
 }
 
 
-//@Composable
-//@Preview
-//fun GreetingImagePrev(modifier: Modifier = Modifier) {
-//    GreetingImage("h b d", "dad")
-//}
+@Composable
+@Preview
+fun GreetingImagePrev(modifier: Modifier = Modifier) {
+    GreetingImage("h b d", "dad")
+}
 
 
 

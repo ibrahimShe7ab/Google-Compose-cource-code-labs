@@ -3,19 +3,15 @@ package com.example.myapplication
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.annotation.StringRes
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -33,14 +29,9 @@ class MainActivity : ComponentActivity() {
 
             MyApplicationTheme {
                 Surface(
-                    modifier = Modifier.fillMaxSize(),
-                    color = MaterialTheme.colorScheme.background
+                    modifier = Modifier
                 ) {
-                    GreetingImage(
-                        massage = stringResource(R.string.happy_birthday),
-                        from = stringResource(R.string.from),
-                        modifier = Modifier
-                    )
+                    Article(R.string.title, R.string.content_part1, R.string.content_part2)
                 }
             }
         }
@@ -49,39 +40,48 @@ class MainActivity : ComponentActivity() {
 
 
 @Composable
-fun GreetingImage(massage: String, from: String, modifier: Modifier = Modifier) {
+fun Article(
+    @StringRes title: Int,
 
-    val image = painterResource(R.drawable.androidparty)
+    @StringRes content1: Int,
 
-    Box(modifier.fillMaxSize()) {
+    @StringRes content2: Int,
+
+    modifier: Modifier = Modifier
+) {
+
+
+    Column(modifier, verticalArrangement = Arrangement.Center) {
+
+        val image = painterResource(R.drawable.bg_compose_background)
         Image(
             painter = image,
-            null,
-            modifier.alpha(.9F),
-            contentScale = ContentScale.Crop,
+            contentDescription = "image header",
+            modifier,
+            contentScale = ContentScale.Fit
+        )
 
-
+        Text(text = stringResource(title), modifier.padding(16.dp), fontSize = 24.sp)
+        Text(
+            stringResource(content1),
+            modifier.padding(16.dp),
+            textAlign = TextAlign.Justify
+        )
+        Text(
+            stringResource(content2),
+            modifier.padding(16.dp),
+            textAlign = TextAlign.Justify
         )
 
 
-        Column(verticalArrangement = Arrangement.Center, modifier = modifier.fillMaxSize()) {
-            Text(massage, fontSize = 50.sp, lineHeight = 100.sp, textAlign = TextAlign.Center)
-            Text(text = from, modifier
-                .align(Alignment.CenterHorizontally)
-                .padding(5.dp), fontSize = 21.sp)
-
-
-        }
-
-
     }
-}
 
+}
 
 @Composable
 @Preview
 fun GreetingImagePrev(modifier: Modifier = Modifier) {
-    GreetingImage("h b d", "dad")
+    Article(R.string.title, R.string.content_part1, R.string.content_part2)
 }
 
 

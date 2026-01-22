@@ -1,3 +1,5 @@
 <resources>
     <string name="app_name">My Application</string>
+    <string name="happy_birthday">Happy Birthday Shehab Eldin!</string>
+    <string name="from">From Grand Father.</string>
 </resources>

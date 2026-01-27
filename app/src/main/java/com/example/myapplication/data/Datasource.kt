@@ -1,31 +1,35 @@
 package com.example.myapplication.data
 
 import com.example.myapplication.R
-import com.example.myapplication.model.Affirmation
+import com.example.myapplication.model.Topic
 
-class Datasource {
+object Datasource {
 
-  fun loadSources(): List<Affirmation> {
-      return listOf(
-          Affirmation(
-              R.drawable.ph1, R.string.desc_green_white_fluid_art
-          ),
-          Affirmation(
-              R.drawable.ph2, R.string.desc_museum_horse_painting
-          ),
-          Affirmation(
-              R.drawable.ph3, R.string.desc_colorful_swirl_fluid_art
-          ),
-          Affirmation(
-              R.drawable.ph4, R.string.desc_abstract_brush_strokes
-          ),
-          Affirmation(
-              R.drawable.ph5, R.string.desc_colorful_swirl_fluid_art
-          ),
-          Affirmation(
-              R.drawable.ph6, R.string.desc_abstract_brush_strokes
-          ),
-      )
+    val loadTopics = listOf(
+        Topic(R.string.crafts, 121, R.drawable.crafts),
+        Topic(R.string.business, 78, R.drawable.business),
+        Topic(R.string.culinary, 118, R.drawable.culinary),
+        Topic(R.string.design, 423, R.drawable.design),
+        Topic(R.string.fashion, 92, R.drawable.fashion),
+        Topic(R.string.film, 165, R.drawable.film),
+        Topic(R.string.gaming, 164, R.drawable.gaming),
+        Topic(R.string.drawing, 326, R.drawable.drawing),
+        Topic(R.string.lifestyle, 305, R.drawable.lifestyle),
+        Topic(R.string.music, 212, R.drawable.music),
+        Topic(R.string.business, 78, R.drawable.business),
+        Topic(R.string.culinary, 118, R.drawable.culinary),
+        Topic(R.string.design, 423, R.drawable.design),
+        Topic(R.string.fashion, 92, R.drawable.fashion),
+        Topic(R.string.film, 165, R.drawable.film),
+        Topic(R.string.gaming, 164, R.drawable.gaming),
+        Topic(R.string.drawing, 326, R.drawable.drawing),
+        Topic(R.string.lifestyle, 305, R.drawable.lifestyle),
+        Topic(R.string.music, 212, R.drawable.music),
+        Topic(R.string.painting, 172, R.drawable.painting),
+        Topic(R.string.photography, 321, R.drawable.photography),
+        Topic(R.string.tech, 118, R.drawable.tech),
+        Topic(R.string.architecture, 58, R.drawable.architecture)
 
-  }
+    )
+
 }

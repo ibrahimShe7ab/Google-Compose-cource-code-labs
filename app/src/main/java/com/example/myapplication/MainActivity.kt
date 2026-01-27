@@ -4,11 +4,16 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.material3.Card
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -18,8 +23,9 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.example.myapplication.data.Datasource
-import com.example.myapplication.model.Affirmation
+import com.example.myapplication.model.Topic
 import com.example.myapplication.ui.theme.MyApplicationTheme
 
 class MainActivity : ComponentActivity() {
@@ -30,9 +36,8 @@ class MainActivity : ComponentActivity() {
         setContent {
             MyApplicationTheme {
                 Surface(modifier = Modifier.fillMaxSize()) {
-                    AffirmationsApp()
 
-
+                    CoursesApp(Modifier)
 
                 }
             }
@@ -41,48 +46,51 @@ class MainActivity : ComponentActivity() {
 
 
 }
-
 @Composable
-fun AffirmationsApp(modifier: Modifier = Modifier) {
-    AffirmationsLayout(modifier)
+fun CoursesApp(modifier: Modifier= Modifier) {
+    val items = Datasource.loadTopics
+    LazyVerticalGrid(columns = GridCells.Fixed(2)) {
+
+        items(items) {
+
+            TopicCardView(modifier, it)
+        }
+    }
+
 }
 
 @Composable
-fun AffirmationsLayout(modifier: Modifier) {
-    val affirmationList: List<Affirmation> = Datasource().loadSources()
-        LazyColumn(modifier)
-        {
+fun TopicCardView(modifier: Modifier = Modifier, topic: Topic) {
+    Card(
+        modifier = modifier
+            .fillMaxSize()  .padding( 1.dp)
+    ) {
+        Row(modifier = Modifier.padding(16.dp)) {
 
-            items(affirmationList) { aa ->
+            Image(
+                painter = painterResource(topic.imgId),
+                contentDescription = "",
+                modifier = Modifier
+                    .height(68.dp)
+                    .width(68.dp)
+                    .padding(end = 16.dp)
+            )
 
-                ViewCard(modifier, aa)
+            Column(
+                verticalArrangement = Arrangement.Center
+            ) {
+                Text(
+                    text = stringResource(topic.textId),
+                    fontSize = 16.sp
+                )
+                Text(
+                    text = "${topic.count} courses",
+                    fontSize = 14.sp
+                )
             }
         }
-}
-
-@Composable
-fun ViewCard(modifier: Modifier, affirmation: Affirmation) {
-
-    Card(modifier) {
-
-        Column(modifier) {
-            Image(painter = painterResource(affirmation.imgId),stringResource(affirmation.textId) )
-            Text(text = stringResource(affirmation.textId), modifier.padding(12.dp))
-
-        }
-
     }
 }
-
-
-@Preview(showBackground = true)
-@Composable
-fun PreviewArtSpace() {
-    MyApplicationTheme {
-        AffirmationsApp()
-    }
-}
-
 
 
 
